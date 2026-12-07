@@ -894,6 +894,7 @@ int getValidChoice()
     do
     {
         cin.clear();
+        cin.ignore(1000, '\n');
         cout<<"===================INVALID CHOICE===================";
         cout<<"\nEnter Your New Choice (1,2,3,4): ";
         cin>>choice;  
@@ -902,7 +903,7 @@ int getValidChoice()
     return choice;
 }
 
-int getvValidTyreSelection()
+int getValidTyreSelection()
 {
     int choice;
 
@@ -1020,6 +1021,19 @@ void printTyreStatus(int wear)
     cout << wear << "%" << RST;
 }
 
+void printSpaces(int count)
+{
+    for (int i = 0; i < count; i++) cout << " ";
+}
+
+int numLen(int n)
+{
+    if (n < 0) return 1 + numLen(-n);
+    if (n >= 100) return 3;
+    if (n >= 10)  return 2;
+    return 1;
+}
+
 void printTelemetry(int lap, int currentPosition, int oldPosition,
                     const int tyreWear[], int engineTemp, int remainingFuel)
 {
@@ -1034,20 +1048,26 @@ void printTelemetry(int lap, int currentPosition, int oldPosition,
     int fuelLaps    = remainingFuel / 2;
     int racePercent = lap * 100 / TOTAL_LAPS;
 
+    int diff = oldPosition - currentPosition;
+    int diffLen = (diff == 0) ? 3 : (3 + numLen(diff < 0 ? -diff : diff));
+
     cout << GRY << "╔════════════════════════════════════════════════════════════╗" << RST << "\n";
     cout << GRY << "║ " << RST << RED << BOLD << "F1 LIVE" << RST << WHT << " TELEMETRY" << RST
          << GRY << "   │   " << RST << WHT << "LAP " << BOLD << lap << "/" << TOTAL_LAPS << RST << " [";
     printBoxes(racePercent / 10, 3);
     cout << "] " << CYN << racePercent << "%" << RST << "\n";
-    cout << GRY << "╠══════════════════════════════════╦═════════════════════════╣" << RST << "\n";
+    cout << GRY << "╠═════════════════════════════════╦══════════════════════════╣" << RST << "\n";
 
     cout << GRY << "║ " << RST << WHT << "POS    : " << BOLD << YEL << "P" << currentPosition << RST << " ";
     printPositionChange(currentPosition, oldPosition);
-    cout << "\t\t   " << GRY << "║        " << RED << "___/\\___" << RST << GRY << "         ║" << RST << "\n";
+    printSpaces(33 - (12 + numLen(currentPosition) + diffLen));
+    cout << GRY << "║         " << RED << "___/\\___" << RST << GRY << "         ║" << RST << "\n";
 
     cout << GRY << "║ " << RST << WHT << "TYRES  " << RST << "[";
     printBoxes(minTyre / 10, goodLevel(minTyre, 50, 25));
-    cout << "] " << WHT << minTyre << "%" << RST << "\t   " << GRY << "║ " << RST;
+    cout << "] " << WHT << minTyre << "%" << RST;
+    printSpaces(33 - (22 + numLen(minTyre)));
+    cout << GRY << "║ " << RST;
     printTyreStatus(tyreWear[0]);
     cout << GRY << " [█]==" << RED << "|  |" << GRY << "==[█] " << RST;
     printTyreStatus(tyreWear[1]);
@@ -1055,28 +1075,36 @@ void printTelemetry(int lap, int currentPosition, int oldPosition,
 
     cout << GRY << "║ " << RST << WHT << "ENGINE " << RST << "[";
     printBoxes(engineTemp / 13, engineLevel(engineTemp));
-    cout << "] " << WHT << engineTemp << "°C" << RST << "\t   " << GRY << "║       " << RED << "/ (O) \\" << RST << GRY << "          ║" << RST << "\n";
+    cout << "] " << WHT << engineTemp << "°C" << RST;
+    printSpaces(33 - (23 + numLen(engineTemp)));
+    cout << GRY << "║         " << RED << "/ (O) \\" << RST << GRY << "          ║" << RST << "\n";
 
     cout << GRY << "║ " << RST << WHT << "FUEL   " << RST << "[";
     printBoxes(remainingFuel / 10, goodLevel(remainingFuel, 50, 25));
-    cout << "] " << WHT << remainingFuel << "%" << RST << "\t   " << GRY << "║      " << RED << "| [F1] |" << RST << GRY << "          ║" << RST << "\n";
+    cout << "] " << WHT << remainingFuel << "%" << RST;
+    printSpaces(33 - (22 + numLen(remainingFuel)));
+    cout << GRY << "║         " << RED << "| [F1] |" << RST << GRY << "         ║" << RST << "\n";
 
     cout << GRY << "║ " << RST << GRY << "FUEL ~" << RST;
     if (fuelLaps >= lapsToGo) cout << GRN; else cout << RED;
-    cout << fuelLaps << "L" << RST << GRY << " | TYRE ~" << WHT << tyreLaps << "L" << RST << "\t   " << GRY << "║ " << RST;
+    cout << fuelLaps << "L" << RST << GRY << " | TYRE ~" << WHT << tyreLaps << "L" << RST;
+    printSpaces(33 - (18 + numLen(fuelLaps) + numLen(tyreLaps)));
+    cout << GRY << "║ " << RST;
     printTyreStatus(tyreWear[2]);
     cout << GRY << " [█]==" << RED << "|__|" << GRY << "==[█] " << RST;
     printTyreStatus(tyreWear[3]);
     cout << GRY << " ║" << RST << "\n";
 
-    cout << GRY << "║ " << RST << GRY << "LAPS REMAINING : " << WHT << lapsToGo << RST << "\t\t   "
-         << GRY << "║       " << WHT << "[======]" << RST << GRY << "         ║" << RST << "\n";
+    cout << GRY << "║ " << RST << GRY << "LAPS REMAINING : " << WHT << lapsToGo << RST;
+    printSpaces(33 - (18 + numLen(lapsToGo)));
+    cout << GRY << "║         " << WHT << "[======]" << RST << GRY << "         ║" << RST << "\n";
 
-    cout << GRY << "╠══════════════════════════════════╩═════════════════════════╣" << RST << "\n";
+    cout << GRY << "╠═════════════════════════════════╩══════════════════════════╣" << RST << "\n";
     printWarnings(minTyre, engineTemp, remainingFuel, lapsToGo);
     printRadio(currentPosition, oldPosition, engineTemp);
     cout << GRY << "╚════════════════════════════════════════════════════════════╝" << RST << "\n";
 }
+
 
 void printSelectionUI(int tyreType)
 {
@@ -1151,7 +1179,7 @@ int main()
     cin>>tyreSelection;
     if(tyreSelection<1 || tyreSelection>3)
     {
-        tyreSelection=getvValidTyreSelection();
+        tyreSelection=getValidTyreSelection();
     }
     
 
