@@ -1,38 +1,27 @@
-# 🏎️ F1 Pitwall Telemetry Simulator (v1.0)
+🏎️ Pit-Crew Simulator (C++)
+A terminal-based Formula 1 race strategy and live telemetry simulator written in C++. Step into the shoes of a race engineer, manage tyre degradation, engine temperatures, and fuel loads across 55 laps, and react to dynamic weather and Safety Car deployments.
 
-A hardcore, terminal-based Formula 1 race strategy and telemetry simulator written in pure **C++**. Manage your tyre wear, engine temperature, and fuel load across a brutal 30-lap Grand Prix while making split-second tactical decisions from the pitwall.
+✨ Features
+5 Iconic Circuits: Race at Monza, Silverstone, Interlagos, Monaco, or Spa-Francorchamps—each with unique modifiers for tyre wear, engine heat, overtaking difficulty, fuel consumption, rain probability, and Safety Car frequency.
+Live ANSI Telemetry Dashboard: Real-time terminal UI featuring color-coded progress bars, individual 4-wheel tyre wear indicators, engine temperature gauges, fuel lap estimates, and position delta tracking.
+Tyre & Strategy Management: Choose between Soft, Medium, and Hard compounds, and make lap-by-lap calls:
+PUSH – High overtake chance, heavy tyre wear, fuel burn, and engine heat.
+BALANCED – Maintain position with moderate resource usage.
+CONSERVE – Cool the engine and save tyres/fuel at the risk of losing positions.
+PIT STOP – Fresh tyres and engine cooling at the cost of track position (watch out for slow pit stops!).
+Dynamic Race Events: Unpredictable Safety Car periods, sudden Rain showers, and iconic F1 team radio messages.
+Win / DNF Conditions: Push too hard and you'll retire (DNF) from engine overheating (>130°C), blown tyres (0%), or running out of fuel. Survive 55 laps to cross the checkered flag or celebrate on the podium (P1–P3).
 
----
+🛠️ Tech Stack
+Language: C++ (<iostream>, <cstdlib>, <ctime>, <thread>, <chrono>)
+UI: Custom ASCII Art & ANSI Escape Codes (supports modern terminals on macOS, Linux, and Windows Terminal)
 
-## 🎮 Gameplay & Features
+🚀 How to Compile & Run
+Clone the repository: git clone [https://github.com/miracyigit/Pit-Crew-Simulator.git] (https://github.com/miracyigit/Pit-Crew-Simulator.git) and cd Pit-Crew-Simulator
+Compile the source code: g++ -std=c++17 main.cpp -o f1_sim
+Run the simulator: ./f1_sim (macOS / Linux) or f1_sim.exe (Windows)
 
-* **30-Lap Hardcore Grand Prix:** A grueling race loop where every single decision dictates whether you take the glory or end up in the barriers.
-* **Live Telemetry UI:** Real-time ASCII status bars tracking:
-  * 🛞 **Tyre Wear** (Degrades faster under aggressive driving)
-  * 🌡️ **Engine Temperature** (Push too hard and your engine crosses the critical 130°C limit!)
-  * ⛽ **Remaining Fuel** (Manage your consumption or run dry)
-* **Strategic Tactical Choices:**
-  * `[1] Push Hard`: Overtake rivals, but heavy penalties on tyres and engine temp.
-  * `[2] Balanced Pace`: Protect your components and maintain position.
-  * `[3] Box, Box!`: Pit-stop for fresh tyres and full fuel, but pay the price with track position loss.
-* **Dynamic Race Outcomes:** 
-  * 💥 **DNF (Did Not Finish):** Engine blowouts, flat tires, or fuel shortages with custom ASCII wreckage art.
-  * 🏆 **Podium Celebration:** Secure P1-P3 finishes with custom ASCII trophy displays and team radio messages.
-  * 🏁 **Checkered Flag:** Standard race finishes for P4-P20.
-
----
-
-## 📸 Preview (Telemetry Screen)
-
-```text
-============================================================
-   🏎️  F1 PITSTOP TELEMETRY v1.0  |  LAP: 14 / 30  |  POS: P5  
-============================================================
- [TYRE WEAR]: 	   [████████░░] 80%
- [ENGINE TEMP]:    [███████░░░] 110 °C (CRITICAL LIMIT: 130 °C)
- [REMAINING FUEL]: [█████████░] 90%
-------------------------------------------------------------
-TEAM RADIO: "Talk to me, what's the call for this lap?"
-[1] 🔥 Push Hard
-[2] ⚖️ Balanced Pace
-[3] 🛠️ Box, Box!
+🎮 Controls
+Follow the on-screen prompts to select your Circuit (1–5) and Starting Tyres (1–3).
+Each lap, enter your strategy command (1–4) to guide your driver to the finish line.
+Built as a C++ programming project by Miraç Yiğit Tosyalı.
